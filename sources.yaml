@@ -1,0 +1,128 @@
+sources:
+  - name: Moneycontrol Brokerage Recos
+    kind: aggregator
+    tier: highest
+    enabled: true
+    url: https://www.moneycontrol.com/news/business/stocks/
+    robots: respect
+  - name: Moneycontrol Research
+    kind: aggregator
+    tier: highest
+    enabled: true
+    url: https://www.moneycontrol.com/news/business/markets/
+    robots: respect
+  - name: LiveMint Brokerage Calls
+    kind: aggregator
+    tier: high
+    enabled: true
+    url: https://www.livemint.com/market/stock-market-news
+    robots: respect
+  - name: BusinessLine Brokerage Reports
+    kind: aggregator
+    tier: high
+    enabled: true
+    url: https://www.thehindubusinessline.com/markets/
+    robots: respect
+  - name: Economic Times Stock Recos
+    kind: aggregator
+    tier: high
+    enabled: true
+    url: https://economictimes.indiatimes.com/markets/stocks/recos
+    robots: respect
+  - name: CNBC-TV18 Brokerage Radar
+    kind: aggregator
+    tier: high
+    enabled: true
+    url: https://www.cnbctv18.com/market/
+    robots: respect
+  - name: BQ Prime Markets
+    kind: aggregator
+    tier: high
+    enabled: true
+    url: https://www.ndtvprofit.com/markets
+    robots: respect
+  - name: Trendlyne Broker Research
+    kind: broker_research
+    tier: high
+    enabled: true
+    url: https://trendlyne.com/research-reports/
+    robots: respect
+  - name: StockEdge Research
+    kind: broker_research
+    tier: high
+    enabled: true
+    url: https://web.stockedge.com/research
+    robots: respect
+  - name: ResearchBytes
+    kind: broker_research
+    tier: optional_paid
+    enabled: false
+    url: https://www.researchbytes.com/
+    robots: respect
+  - name: BSE Corporate Announcements
+    kind: exchange_filing
+    tier: primary
+    enabled: true
+    url: https://www.bseindia.com/corporates/ann.html
+    robots: respect
+  - name: NSE Corporate Announcements
+    kind: exchange_filing
+    tier: primary
+    enabled: true
+    url: https://www.nseindia.com/companies-listing/corporate-filings-announcements
+    robots: respect
+  - name: SEBI Press Releases
+    kind: regulator
+    tier: primary
+    enabled: true
+    url: https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=0&ssid=0&smid=0
+    robots: respect
+  - name: RBI Press Releases
+    kind: macro
+    tier: primary
+    enabled: true
+    url: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx
+    robots: respect
+  - name: Reuters India Business
+    kind: news
+    tier: high
+    enabled: true
+    url: https://www.reuters.com/markets/india/
+    robots: respect
+  - name: Bloomberg India
+    kind: news
+    tier: high
+    enabled: true
+    url: https://www.bloomberg.com/asia
+    robots: respect
+brokerage_portals:
+  - Motilal Oswal
+  - ICICI Direct
+  - HDFC Securities
+  - Kotak Institutional Equities
+  - Axis Securities
+  - Nuvama
+  - JM Financial
+  - Anand Rathi
+  - Emkay
+  - Antique
+  - Centrum
+  - IIFL
+  - Sharekhan
+  - Geojit
+  - Prabhudas Lilladher
+  - YES Securities
+  - Dolat Capital
+foreign_brokers_via_aggregators:
+  - Morgan Stanley
+  - JPMorgan
+  - Goldman Sachs
+  - Citi
+  - Jefferies
+  - Macquarie
+  - Nomura
+  - BofA
+  - CLSA
+  - UBS
+  - HSBC
+  - Bernstein

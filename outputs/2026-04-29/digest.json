@@ -1,0 +1,189 @@
+{
+  "run_date": "2026-04-29",
+  "generated_at": "2026-04-29T22:07:37.463848",
+  "notes": [
+    {
+      "stock_name": "HDFC Bank",
+      "ticker_nse": "HDFCBANK",
+      "ticker_bse": "500180",
+      "sector": "Banks - Private",
+      "sub_sector": "Private bank",
+      "brokerage": "Morgan Stanley",
+      "analyst": "Sumeet Kariwala",
+      "report_date": "2026-04-28",
+      "rating": "Overweight",
+      "rating_change": "Reiterate",
+      "target_price": 2150.0,
+      "target_price_change_pct": 4.9,
+      "upside_pct": 14.0,
+      "cmp": 1890.0,
+      "estimate_revisions": {
+        "FY26 EPS": 3.0,
+        "FY27 EPS": 4.0
+      },
+      "key_metrics": {
+        "NIM": "3.62%, up 12 bps QoQ",
+        "PAT": "Rs 17,621 crore, up 18% YoY",
+        "Loan growth": "14% YoY",
+        "GNPA": "1.18%, down 6 bps QoQ"
+      },
+      "thesis_bullets": [
+        "NIM expansion of 12 bps QoQ points to improving deposit and loan mix.",
+        "Loan growth re-accelerated to 14% YoY after a softer integration phase.",
+        "Asset quality remained stable, with GNPA improving 6 bps sequentially.",
+        "EPS estimates were lifted 3-4% as operating leverage improves."
+      ],
+      "risks": [
+        "Deposit cost stickiness could cap NIM expansion.",
+        "Fee income may lag peers."
+      ],
+      "catalysts": [
+        "Q1FY27 result",
+        "Potential CRR cut"
+      ],
+      "valuation_comment": "At 2.4x FY27 P/BV versus a 5-year average of 2.7x, risk-reward remains constructive.",
+      "source_url": "https://www.cnbctv18.com/market/hdfc-bank-brokerage-radar-2026-04-28",
+      "source_publication": "CNBC-TV18",
+      "confidence": 0.86,
+      "importance_score": 1.49,
+      "sanity_flags": []
+    },
+    {
+      "stock_name": "REC",
+      "ticker_nse": "RECLTD",
+      "ticker_bse": "532955",
+      "sector": "NBFCs & HFCs",
+      "sub_sector": "Power finance NBFC",
+      "brokerage": "Morgan Stanley",
+      "analyst": null,
+      "report_date": "2026-04-28",
+      "rating": "Overweight",
+      "rating_change": "Reiterate",
+      "target_price": 455.0,
+      "target_price_change_pct": null,
+      "upside_pct": 18.0,
+      "cmp": 386.0,
+      "estimate_revisions": {
+        "FY26 EPS": -8.0,
+        "FY27 EPS": -5.0
+      },
+      "key_metrics": {
+        "PAT": "Down 21% YoY and 17-22% below estimates",
+        "NIM": "3.55%, below estimates",
+        "AUM growth": "3% YoY",
+        "Disbursements": "Down 9% QoQ"
+      },
+      "thesis_bullets": [
+        "The quarter missed expectations because provisioning and weaker PPOP compressed earnings.",
+        "AUM growth was muted at 3% YoY as disbursements fell 9% sequentially.",
+        "Higher Stage 1 coverage drove elevated credit costs, but underlying asset quality stayed healthy.",
+        "The brokerage still sees valuation support at about 6x FY27 P/E and 1x P/BV."
+      ],
+      "risks": [
+        "Further provisioning could delay earnings recovery.",
+        "Power-sector capex approvals may slip."
+      ],
+      "catalysts": [
+        "Normalisation of provisioning",
+        "Renewables and transmission loan growth"
+      ],
+      "valuation_comment": "Valuation appears attractive at about 6x FY27 P/E and 1x P/BV.",
+      "source_url": "https://www.moneycontrol.com/news/business/stocks/morgan-stanley-rec-overweight-2026-04-28",
+      "source_publication": "Moneycontrol",
+      "confidence": 0.82,
+      "importance_score": 1.0,
+      "sanity_flags": []
+    },
+    {
+      "stock_name": "Kaynes Technology",
+      "ticker_nse": "KAYNES",
+      "ticker_bse": null,
+      "sector": "Capital Goods & Defence",
+      "sub_sector": "Electronics manufacturing services",
+      "brokerage": "Jefferies",
+      "analyst": null,
+      "report_date": "2026-04-28",
+      "rating": "Buy",
+      "rating_change": "Initiation",
+      "target_price": 6200.0,
+      "target_price_change_pct": null,
+      "upside_pct": 24.0,
+      "cmp": 5000.0,
+      "estimate_revisions": {},
+      "key_metrics": {
+        "Upside": "24%",
+        "CMP": "Rs 5,000",
+        "Target price": "Rs 6,200"
+      },
+      "thesis_bullets": [
+        "Jefferies initiated coverage with a Buy rating on a multi-year EMS growth runway.",
+        "The order book provides near-term revenue visibility across industrial and automotive clients.",
+        "Operating leverage and richer mix could support margin expansion."
+      ],
+      "risks": [
+        "Client concentration remains a monitorable risk.",
+        "Execution delays could defer revenue recognition."
+      ],
+      "catalysts": [
+        "New order wins",
+        "Capacity utilisation improvement"
+      ],
+      "valuation_comment": "Premium multiples are supported by high growth visibility and improving return ratios.",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/recos/jefferies-initiates-on-kaynes",
+      "source_publication": "Economic Times",
+      "confidence": 0.79,
+      "importance_score": 0.975,
+      "sanity_flags": []
+    }
+  ],
+  "news": [
+    {
+      "headline": "RBI liquidity stance remains supportive ahead of policy",
+      "summary": "Bond yields stayed range-bound, helping banks' treasury books and lowering funding anxiety for high-grade NBFCs.",
+      "affected_tickers": [
+        "HDFCBANK",
+        "RECLTD"
+      ],
+      "affected_sectors": [
+        "Banks - Private",
+        "NBFCs & HFCs"
+      ],
+      "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
+      "source_publication": "RBI",
+      "published_at": "2026-04-28T17:30:00",
+      "importance_score": 0.0
+    }
+  ],
+  "filings": [
+    {
+      "headline": "Tata Motors files JLR wholesale volume update",
+      "summary": "The filing is worth tracking for read-through to auto OEMs and ancillaries exposed to premium exports.",
+      "affected_tickers": [
+        "TATAMOTORS"
+      ],
+      "affected_sectors": [
+        "Auto - OEM",
+        "Auto Ancillaries"
+      ],
+      "source_url": "https://www.bseindia.com/corporates/ann.html",
+      "source_publication": "BSE",
+      "published_at": "2026-04-28T16:45:00",
+      "importance_score": 0.0
+    }
+  ],
+  "tldr": [
+    "HDFC Bank is the top-ranked call: Morgan Stanley Overweight, TP Rs 2150.",
+    "1 initiation(s), led by Kaynes Technology.",
+    "0 downgrade(s) detected in the filtered note set.",
+    "Banks - Private has the most active brokerage coverage in this run.",
+    "Read-through is strongest where brokerages changed targets or opened coverage."
+  ],
+  "source_count": 15,
+  "fetched_count": 3,
+  "deduped_count": 3,
+  "rejected_count": 0,
+  "model_extraction": "claude-sonnet-4.6",
+  "model_classification": "claude-haiku-4.5",
+  "estimated_cost_usd": 0.0,
+  "runtime_seconds": 0.01
+}

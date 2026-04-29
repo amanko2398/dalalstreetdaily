@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ subject }}</title>
+  <style>
+    body { margin: 0; background: #eef1f5; color: #17202a; font-family: Arial, Helvetica, sans-serif; }
+    .wrap { max-width: 860px; margin: 0 auto; background: #ffffff; }
+    .header { padding: 30px 26px 22px; border-bottom: 1px solid #d9dee7; border-left: 7px solid #155e75; }
+    .kicker { color: #0f766e; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .header h1 { margin: 6px 0 8px; font-size: 28px; letter-spacing: 0; }
+    .subject { color: #5d6875; font-size: 13px; }
+    .section { padding: 22px 26px; border-bottom: 1px solid #e5e8ec; }
+    h2 { margin: 0 0 12px; font-size: 18px; color: #17202a; }
+    h3 { margin: 24px 0 12px; font-size: 17px; color: #155e75; }
+    h4 { margin: 0 0 8px; font-size: 16px; color: #17202a; }
+    p, li { font-size: 14px; line-height: 1.52; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    .meta { color: #5d6875; font-size: 13px; }
+    .note { border: 1px solid #d9dee7; border-radius: 8px; padding: 16px; margin-bottom: 16px; background: #ffffff; }
+    .metrics { background: #f7f8fb; border: 1px solid #e5e8ec; border-radius: 6px; padding: 10px; font-size: 13px; }
+    .summary { background: #f7f8fb; border-radius: 8px; }
+    a { color: #155e75; }
+    .footer { color: #5d6875; font-size: 12px; padding: 18px 26px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="kicker">Indian Equities Research Brief</div>
+      <h1>DALAL STREET DAILY - {{ digest.run_date.strftime("%a, %d %b %Y") }}</h1>
+      <div class="subject">{{ subject }}</div>
+    </div>
+    <div class="section summary">
+      <h2>TL;DR</h2>
+      <ul>{% for bullet in digest.tldr %}<li>{{ bullet }}</li>{% endfor %}</ul>
+    </div>
+    <div class="section">
+      <h2>Top 5 Conviction Calls</h2>
+      <ul>
+        {% for note in digest.notes[:5] %}
+        <li><strong>{{ note.stock_name }}</strong> - {{ note.brokerage }} {{ note.rating }} ({{ note.rating_change }}), TP Rs {{ "%.0f"|format(note.target_price or 0) }}, score {{ "%.2f"|format(note.importance_score) }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="section">
+      <h2>Rating Changes</h2>
+      <ul>
+        {% for note in digest.notes if note.rating_change in ["Upgrade", "Downgrade"] %}
+        <li>{{ note.stock_name }} - {{ note.rating_change }} to {{ note.rating }} by {{ note.brokerage }}</li>
+        {% else %}<li>No upgrades or downgrades passed filters.</li>{% endfor %}
+      </ul>
+      <h2>Initiations of Coverage</h2>
+      <ul>
+        {% for note in digest.notes if note.rating_change == "Initiation" %}
+        <li>{{ note.stock_name }} - {{ note.brokerage }} initiates with {{ note.rating }}, TP Rs {{ "%.0f"|format(note.target_price or 0) }}</li>
+        {% else %}<li>None.</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="section">
+      <h2>By Sector</h2>
+      {% for sector, notes in sectors.items() %}
+      <h3>{{ sector }} ({{ notes|length }} notes)</h3>
+      {% for note in notes %}
+      <div class="note">
+        <h4>{{ note.stock_name }} - {{ note.brokerage }} • {{ note.rating }} ({{ note.rating_change }}) • TP Rs {{ "%.0f"|format(note.target_price or 0) }}{% if note.upside_pct is not none %} • Upside {{ "%.0f"|format(note.upside_pct) }}%{% endif %}</h4>
+        <p class="meta">CMP {% if note.cmp is not none %}Rs {{ "%.0f"|format(note.cmp) }}{% else %}n/a{% endif %} • Reported: {{ note.report_date.strftime("%d %b") }}{% if note.analyst %} • Analyst: {{ note.analyst }}{% endif %}</p>
+        <p><strong>Thesis</strong></p>
+        <ul>{% for bullet in note.thesis_bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>
+        <p class="metrics"><strong>Key metrics:</strong> {% for key, value in note.key_metrics.items() %}{{ key }} {{ value }}{% if not loop.last %} • {% endif %}{% endfor %}</p>
+        <p><strong>Estimate revisions:</strong> {% if note.estimate_revisions %}{% for key, value in note.estimate_revisions.items() %}{{ key }} {{ "%+.1f"|format(value) }}%{% if not loop.last %} • {% endif %}{% endfor %}{% else %}n/a{% endif %}</p>
+        <p><strong>Risks:</strong> {{ note.risks|join("; ") if note.risks else "n/a" }}</p>
+        <p><strong>Catalysts:</strong> {{ note.catalysts|join("; ") if note.catalysts else "n/a" }}</p>
+        <p><strong>Valuation:</strong> {{ note.valuation_comment or "n/a" }}</p>
+        <p><a href="{{ note.source_url }}">Source: {{ note.source_publication }}</a></p>
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+    <div class="section">
+      <h2>News & Macro</h2>
+      <ul>{% for item in digest.news %}<li>{{ item.headline }} - {{ item.summary }} <a href="{{ item.source_url }}">source</a></li>{% endfor %}</ul>
+      <h2>Exchange Filings Worth Reading</h2>
+      <ul>{% for item in digest.filings %}<li>{{ item.headline }} - {{ item.summary }} <a href="{{ item.source_url }}">source</a></li>{% endfor %}</ul>
+    </div>
+    <div class="footer">
+      Sources configured: {{ digest.source_count }} • fetched: {{ digest.fetched_count }} • after dedupe: {{ digest.deduped_count }} • rejected: {{ digest.rejected_count }} • model: {{ digest.model_extraction }} / {{ digest.model_classification }} • estimated cost: ${{ "%.2f"|format(digest.estimated_cost_usd) }} • run time: {{ "%.2f"|format(digest.runtime_seconds) }}s
+    </div>
+  </div>
+</body>
+</html>

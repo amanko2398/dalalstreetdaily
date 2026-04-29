@@ -1,0 +1,80 @@
+# DALAL STREET DAILY - {{ digest.run_date.strftime("%a, %d %b %Y") }}
+
+Subject: {{ subject }}
+
+## TL;DR
+{% for bullet in digest.tldr %}
+- {{ bullet }}
+{% endfor %}
+
+## Top 5 Conviction Calls
+{% for note in digest.notes[:5] %}
+- **{{ note.stock_name }}** - {{ note.brokerage }} {{ note.rating }}{% if note.rating_change %} ({{ note.rating_change }}){% endif %}, TP Rs {{ "%.0f"|format(note.target_price or 0) }}, score {{ "%.2f"|format(note.importance_score) }}
+{% endfor %}
+
+## Rating Changes
+{% for note in digest.notes if note.rating_change in ["Upgrade", "Downgrade"] %}
+- {{ note.stock_name }} - {{ note.rating_change }} to {{ note.rating }} by {{ note.brokerage }}
+{% else %}
+- No upgrades or downgrades passed filters.
+{% endfor %}
+
+## Initiations of Coverage
+{% for note in digest.notes if note.rating_change == "Initiation" %}
+- {{ note.stock_name }} - {{ note.brokerage }} initiates with {{ note.rating }}, TP Rs {{ "%.0f"|format(note.target_price or 0) }}
+{% else %}
+- None.
+{% endfor %}
+
+## Earnings Reactions
+{% for note in digest.notes if "PAT" in note.key_metrics or "Revenue" in note.key_metrics %}
+- {{ note.stock_name }} - {{ note.key_metrics.get("PAT", note.key_metrics.get("Revenue")) }}
+{% else %}
+- None detected.
+{% endfor %}
+
+## Macro & Strategy
+{% for item in digest.news %}
+- {{ item.headline }} - {{ item.summary }} ([source]({{ item.source_url }}))
+{% endfor %}
+
+## By Sector
+{% for sector, notes in sectors.items() %}
+### {{ sector }} ({{ notes|length }} notes)
+{% for note in notes %}
+#### {{ note.stock_name }} - {{ note.brokerage }} • {{ note.rating }} ({{ note.rating_change }}) • TP Rs {{ "%.0f"|format(note.target_price or 0) }}{% if note.upside_pct is not none %} • Upside {{ "%.0f"|format(note.upside_pct) }}%{% endif %}
+
+CMP {% if note.cmp is not none %}Rs {{ "%.0f"|format(note.cmp) }}{% else %}n/a{% endif %} • Reported: {{ note.report_date.strftime("%d %b") }}{% if note.analyst %} • Analyst: {{ note.analyst }}{% endif %}
+
+Thesis
+{% for bullet in note.thesis_bullets %}
+- {{ bullet }}
+{% endfor %}
+
+Key metrics: {% for key, value in note.key_metrics.items() %}{{ key }} {{ value }}{% if not loop.last %} • {% endif %}{% endfor %}
+
+Estimate revisions: {% if note.estimate_revisions %}{% for key, value in note.estimate_revisions.items() %}{{ key }} {{ "%+.1f"|format(value) }}%{% if not loop.last %} • {% endif %}{% endfor %}{% else %}n/a{% endif %}
+
+Risks: {{ note.risks|join("; ") if note.risks else "n/a" }}
+
+Catalysts: {{ note.catalysts|join("; ") if note.catalysts else "n/a" }}
+
+Valuation: {{ note.valuation_comment or "n/a" }}
+
+Source: [{{ note.source_publication }}]({{ note.source_url }})
+
+{% endfor %}
+{% endfor %}
+
+## News & Macro
+{% for item in digest.news %}
+- {{ item.headline }} - implications: {{ item.summary }} ([source]({{ item.source_url }}))
+{% endfor %}
+
+## Exchange Filings Worth Reading
+{% for item in digest.filings %}
+- {{ item.headline }} - {{ item.summary }} ([source]({{ item.source_url }}))
+{% endfor %}
+
+---
+Sources configured: {{ digest.source_count }} • fetched: {{ digest.fetched_count }} • after dedupe: {{ digest.deduped_count }} • rejected: {{ digest.rejected_count }} • model: {{ digest.model_extraction }} / {{ digest.model_classification }} • estimated cost: ${{ "%.2f"|format(digest.estimated_cost_usd) }} • run time: {{ "%.2f"|format(digest.runtime_seconds) }}s

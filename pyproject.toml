@@ -1,0 +1,68 @@
+[project]
+name = "dalalstreetdaily"
+version = "0.1.0"
+description = "Daily Indian equity brokerage digest agent"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "DalalStreetDaily" }]
+dependencies = [
+  "apscheduler>=3.10.4",
+  "beautifulsoup4>=4.12.3",
+  "click>=8.1.7",
+  "duckdb>=1.1.3",
+  "feedparser>=6.0.11",
+  "httpx>=0.27.2",
+  "jinja2>=3.1.4",
+  "loguru>=0.7.2",
+  "datasketch>=1.6.5",
+  "pydantic>=2.9.2",
+  "email-validator>=2.2.0",
+  "pydantic-settings>=2.6.1",
+  "python-dotenv>=1.0.1",
+  "pyyaml>=6.0.2",
+  "resend>=2.4.0",
+  "tenacity>=9.0.0",
+  "trafilatura>=1.12.2",
+  "uvicorn>=0.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.13.0",
+  "pytest>=8.3.3",
+  "pytest-asyncio>=0.24.0",
+  "pytest-recording>=0.13.2",
+  "ruff>=0.7.3",
+  "types-PyYAML>=6.0.12",
+]
+
+[project.scripts]
+dsd = "dalalstreetdaily.cli:cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dalalstreetdaily"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["apscheduler.*", "resend"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+pythonpath = ["src"]
